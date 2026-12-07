@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ungefärlig ascendent – Horoskop Shop</title>
+<meta name="description" content="En ungefärlig beräkning av ascendenten utifrån födelsedatum, klockslag och ort. Tydligt märkt som uppskattning, från Horoskop Shop.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="inner"><p class="brand"><a href="https://horoskopshop.se/">Horoskop Shop</a></p><p class="tag">Ungefärlig ascendent</p></div></header>
+<main class="inner">
+<h1>Ungefärlig ascendent</h1>
+<p class="dek">Ascendenten är den ekliptiska punkt som gick upp vid horisonten där och när du föddes. Den ändras snabbt, ungefär ett tecken på två timmar, och blir osäker utan exakt klockslag. Resultatet här är en uppskattning, inte ett komplett födelsehoroskop.</p>
+<p class="hint">Uppskattningen använder lokal stjärntid och en standardformel för den tropiska ascendenten. Norr om polcirkeln blir ascendenten osäker – samma förbehåll som på Horoskop Shop. Svensk sommartid följer EU-reglerna från 1980. Det här ersätter inte rapporten som räknas med födelseortens koordinater, historisk tidszon och Swiss Ephemeris.</p>
+<form id="f" class="tool two" onsubmit="return false">
+<label>Födelsedatum
+<input type="date" id="dt" value="1990-08-15" min="1800-01-01" max="2100-12-31" required>
+</label>
+<label>Födelsetid
+<input type="time" id="tm" value="12:00" required>
+</label>
+<label class="wide">Ort (samma lista som på Horoskop Shop, plus möjlighet att ange egna koordinater)
+<select id="city">
+<option value="59.3293,18.0686" selected>Stockholm (59.33°N, 18.07°Ö)</option>
+<option value="57.7089,11.9746">Göteborg (57.71°N, 11.97°Ö)</option>
+<option value="55.6050,13.0038">Malmö (55.60°N, 13.00°Ö)</option>
+<option value="59.8586,17.6389">Uppsala (59.86°N, 17.64°Ö)</option>
+<option value="58.4108,15.6214">Linköping (58.41°N, 15.62°Ö)</option>
+<option value="59.6099,16.5448">Västerås (59.61°N, 16.54°Ö)</option>
+<option value="59.2753,15.2134">Örebro (59.28°N, 15.21°Ö)</option>
+<option value="58.5877,16.1924">Norrköping (58.59°N, 16.19°Ö)</option>
+<option value="56.0465,12.6945">Helsingborg (56.05°N, 12.69°Ö)</option>
+<option value="57.7826,14.1618">Jönköping (57.78°N, 14.16°Ö)</option>
+<option value="55.7047,13.1910">Lund (55.70°N, 13.19°Ö)</option>
+<option value="63.8258,20.2630">Umeå (63.83°N, 20.26°Ö)</option>
+<option value="60.6749,17.1413">Gävle (60.67°N, 17.14°Ö)</option>
+<option value="57.7210,12.9401">Borås (57.72°N, 12.94°Ö)</option>
+<option value="59.3713,16.5097">Eskilstuna (59.37°N, 16.51°Ö)</option>
+<option value="59.4022,13.5115">Karlstad (59.40°N, 13.51°Ö)</option>
+<option value="56.8777,14.8091">Växjö (56.88°N, 14.81°Ö)</option>
+<option value="56.6745,12.8578">Halmstad (56.67°N, 12.86°Ö)</option>
+<option value="62.3908,17.3069">Sundsvall (62.39°N, 17.31°Ö)</option>
+<option value="60.6065,15.6355">Falun (60.61°N, 15.64°Ö)</option>
+<option value="56.6634,16.3567">Kalmar (56.66°N, 16.36°Ö)</option>
+<option value="57.6348,18.2948">Visby (57.63°N, 18.29°Ö)</option>
+<option value="63.1792,14.6357">Östersund (63.18°N, 14.64°Ö)</option>
+<option value="65.5848,22.1567">Luleå (65.58°N, 22.16°Ö)</option>
+<option value="67.8558,20.2253">Kiruna (67.86°N, 20.23°Ö)</option>
+<option value="55.6761,12.5683">Köpenhamn (55.68°N, 12.57°Ö)</option>
+<option value="custom">Egna koordinater</option>
+</select>
+</label>
+<label>Latitud (°N, negativa värden söderut)
+<input type="number" id="lat" value="59.3293" step="0.0001" min="-80" max="80">
+</label>
+<label>Longitud (°Ö, negativa värden västerut)
+<input type="number" id="lon" value="18.0686" step="0.0001" min="-180" max="180">
+</label>
+<label>Tidszon för klockslaget
+<select id="tz">
+<option value="se" selected>Svensk tid (EU-sommartid från 1980)</option>
+<option value="cet">Fast UTC+1 (normaltid, ingen sommartid)</option>
+<option value="utc">UTC</option>
+</select>
+</label>
+<button type="button" id="go">Uppskatta ascendenten</button>
+</form>
+<div id="out" class="out" aria-live="polite"></div>
+<p>Ascendenten hör till det som ett personligt födelsehoroskop på <a href="https://horoskopshop.se/">Horoskop Shop</a> tar upp tillsammans med solen, månen, planeterna och de tolv husen. Rapporten är 15–20 sidor som PDF för 249 kr, med 14 dagars nöjdhetsgaranti, och skickas inom 1–2 arbetsdagar.</p>
+<h2>Vad som är ungefärligt här</h2>
+<ul><li>Formeln ger den tropiska ascendenten från latitud, longitud och stjärntid. Den är en uppskattning, inte samma pipeline som Swiss Ephemeris och Placidus-hus i den beställda rapporten.</li><li>Orterna i listan är samma svenska städer (plus Köpenhamn) som på Horoskop Shop, med allmänt kända koordinater. Den fullständiga rapporten använder födelseortens exakta läge.</li><li>Norr om polcirkeln – till exempel i Kiruna – blir ascendenten osäker. Det står också i den fria kalkylatorn på sajten.</li><li>Sommartid följer EU-reglerna från 1980. Historiska svenska tidszoner före dess är inte inlagda.</li></ul>
+<p>Behöver du hjälp att hitta klockslaget finns en guide för Sverige på <a href="https://horoskopshop.se/hitta-fodelsetid.html">Hitta din födelsetid</a>. Öppna <a href="https://horoskopshop.se/">Horoskop Shop</a> för att räkna ungefärligt eller beställa rapporten.</p>
+<p class="note">Märkt som uppskattning. Inga tydningar, inga påhittade träffsäkerhetstal. Resultatet ersätter inte en födelsekarta räknad med tid, ort och efemerid.</p>
+</main>
+<footer class="inner"><a href="https://horoskopshop.se/">Horoskop Shop</a> &middot; Personliga horoskop på svenska. Verktyget är fristående och lagrar inga födelseuppgifter.</footer>
+<script>
+function $(id){return document.getElementById(id)}
+function bind(ids,fn){ids.forEach(function(i){var el=$(i);if(!el)return;el.addEventListener('input',fn);el.addEventListener('change',fn)});var g=$('go');if(g)g.onclick=fn;fn()}
+var SIGNS=['Väduren','Oxen','Tvillingarna','Kräftan','Lejonet','Jungfrun','Vågen','Skorpionen','Skytten','Stenbocken','Vattumannen','Fiskarna'];
+var WEEKDAYS=['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'];
+var MONTHS=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+function norm360(x){x=x%360;if(x<0)x+=360;return x}
+function wrap180(x){x=norm360(x+180)-180;return x}
+function signDeg(lon){lon=norm360(lon);var i=Math.floor(lon/30);return {sign:SIGNS[i], deg:lon-30*i, index:i}}
+function fmtSign(lon){var s=signDeg(lon);return s.sign+' '+s.deg.toFixed(1).replace('.',',')+'\u00a0°'}
+function pad(n){return n<10?'0'+n:''+n}
+function lastSundayUTC(year, month1to12){
+  var d=new Date(Date.UTC(year, month1to12, 0));
+  d.setUTCDate(d.getUTCDate()-d.getUTCDay());
+  return d;
+}
+function swedenOffsetAtUTC(date){
+  var y=date.getUTCFullYear();
+  if(y<1980) return {hours:1, name:'CET', historic:true};
+  var start=lastSundayUTC(y,3); start.setUTCHours(1,0,0,0);
+  var end=lastSundayUTC(y,10); end.setUTCHours(1,0,0,0);
+  var dst=date>=start && date<end;
+  return {hours: dst?2:1, name: dst?'CEST':'CET', historic:false};
+}
+function swedishFromUTC(date){
+  var o=swedenOffsetAtUTC(date);
+  var ms=date.getTime()+o.hours*3600*1000;
+  var x=new Date(ms);
+  return {
+    y:x.getUTCFullYear(), m:x.getUTCMonth()+1, d:x.getUTCDate(),
+    h:x.getUTCHours(), min:x.getUTCMinutes(), sec:x.getUTCSeconds(),
+    name:o.name, historic:o.historic,
+    label: x.getUTCDate()+' '+MONTHS[x.getUTCMonth()]+' '+x.getUTCFullYear()+', kl. '+pad(x.getUTCHours())+'.'+pad(x.getUTCMinutes())+' '+o.name
+  };
+}
+function localToUTC(y,m,d,h,min,mode){
+  if(mode==='utc') return new Date(Date.UTC(y,m-1,d,h,min,0));
+  if(mode==='cet') return new Date(Date.UTC(y,m-1,d,h-1,min,0));
+  var guess=new Date(Date.UTC(y,m-1,d,h-1,min,0));
+  var o=swedenOffsetAtUTC(guess);
+  var utc=new Date(Date.UTC(y,m-1,d,h-o.hours,min,0));
+  var o2=swedenOffsetAtUTC(utc);
+  if(o2.hours!==o.hours){
+    utc=new Date(Date.UTC(y,m-1,d,h-o2.hours,min,0));
+  }
+  return utc;
+}
+var DELTA_T_SEC=69;
+function jdTT(date){
+  var ms=date.getTime()+DELTA_T_SEC*1000;
+  return ms/86400000 + 2440587.5;
+}
+function meeusSun(jd){
+  var T=(jd-2451545.0)/36525.0;
+  var L0=norm360(280.46646+36000.76983*T+0.0003032*T*T);
+  var M=norm360(357.52911+35999.05029*T-0.0001537*T*T);
+  var Mr=M*Math.PI/180;
+  var C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(Mr)
+      +(0.019993-0.000101*T)*Math.sin(2*Mr)
+      +0.000289*Math.sin(3*Mr);
+  var Omega=125.04-1934.136*T;
+  var lam=L0+C-0.00569-0.00478*Math.sin(Omega*Math.PI/180);
+  return norm360(lam);
+}
+function obliquity(jd){
+  var T=(jd-2451545.0)/36525.0;
+  return 23.439291-0.0130042*T-1.64e-7*T*T+5.04e-7*T*T*T;
+}
+function gmstDeg(date){
+  var jd=date.getTime()/86400000 + 2440587.5;
+  var T=(jd-2451545.0)/36525.0;
+  var g=280.46061837+360.98564736629*(jd-2451545.0)+0.000387933*T*T-T*T*T/38710000;
+  return norm360(g);
+}
+function ascendant(ramcDeg, latDeg, epsDeg){
+  var ramc=ramcDeg*Math.PI/180, lat=latDeg*Math.PI/180, eps=epsDeg*Math.PI/180;
+  var y=Math.cos(ramc);
+  var x=-(Math.sin(ramc)*Math.cos(eps)+Math.tan(lat)*Math.sin(eps));
+  var a=Math.atan2(y,x)*180/Math.PI;
+  return norm360(a);
+}
+function midheaven(ramcDeg, epsDeg){
+  var ramc=ramcDeg*Math.PI/180, eps=epsDeg*Math.PI/180;
+  var y=Math.sin(ramc);
+  var x=Math.cos(ramc)*Math.cos(eps);
+  var mc=Math.atan2(y,x)*180/Math.PI;
+  return norm360(mc);
+}
+function findSolarReturn(natalLon, startDate){
+  var lo=startDate.getTime();
+  var hi=lo+3*86400000;
+  for(var i=0;i<50;i++){
+    var mid=(lo+hi)/2;
+    var lon=meeusSun(jdTT(new Date(mid)));
+    var d=wrap180(lon-natalLon);
+    if(d<0) lo=mid; else hi=mid;
+  }
+  return new Date((lo+hi)/2);
+}
+
+$('city').addEventListener('change', function(){
+  var v=$('city').value;
+  if(v!=='custom'){var p=v.split(',');$('lat').value=p[0];$('lon').value=p[1];}
+});
+function run(){
+  var raw=$('dt').value, tm=$('tm').value, mode=$('tz').value;
+  var lat=parseFloat($('lat').value), lon=parseFloat($('lon').value);
+  if(!raw||!tm||!isFinite(lat)||!isFinite(lon)){$('out').innerHTML='<p class="warn">Fyll i datum, tid och koordinater.</p>';return;}
+  var p=raw.split('-').map(Number), y=p[0], m=p[1], d=p[2];
+  var tp=tm.split(':').map(Number), hh=tp[0]||0, mm=tp[1]||0;
+  var utc=localToUTC(y,m,d,hh,mm,mode);
+  var jd=jdTT(utc);
+  var eps=obliquity(jd);
+  var gst=gmstDeg(utc);
+  var lst=norm360(gst+lon);
+  var ramc=lst;
+  var asc=ascendant(ramc, lat, eps);
+  var mc=midheaven(ramc, eps);
+  var se=swedishFromUTC(utc);
+  var polar=Math.abs(lat)>66.5;
+  var h='<div class="cards">';
+  h+='<div class="c"><span>Uppskattad ascendent</span><b>'+fmtSign(asc)+'</b><small>tropisk ekliptika, ungefärligt</small></div>';
+  h+='<div class="c"><span>Uppskattad MC</span><b>'+fmtSign(mc)+'</b><small>medium coeli, ungefärligt</small></div>';
+  h+='<div class="c"><span>Använd tid (UTC)</span><b>'+pad(utc.getUTCHours())+'.'+pad(utc.getUTCMinutes())+'</b><small>'+se.label+' · '+lat.toFixed(2)+'°N, '+lon.toFixed(2)+'°Ö</small></div>';
+  h+='</div>';
+  if(polar){
+    h+='<p class="warn">Latituden ligger norr om polcirkeln (eller motsvarande på södra halvklotet). Där kan ekliptikan bete sig besvärligt mot horisonten, och ascendenten blir osäker. Horoskop Shop gör samma förbehåll i sin egen ungefärliga beräkning.</p>';
+  }
+  if(se.historic || y<1980){
+    h+='<p class="warn">Svensk sommartid före 1980 följer inte automatiskt dagens EU-regler. Ange tiden som den står i journalen och överväg UTC eller fast UTC+1, eller låt den fullständiga rapporten hantera den historiska tidszonen.</p>';
+  }
+  h+='<p>Utan exakt födelsetid är ascendenten bara en tendens. På Horoskop Shop kan du kryssa i att klockslaget saknas; då räknas rapporten för klockan 12:00 och husen beskrivs som tendenser.</p>';
+  h+='<p>En gratis, ungefärlig beräkning av sol, måne och ascendent finns också på <a href="https://horoskopshop.se/">Horoskop Shop</a>. Den fullständiga rapporten på 15–20 sidor använder födelseortens koordinater, den tidszon som gällde och Swiss Ephemeris, och tyds av en astrolog.</p>';
+  $('out').innerHTML=h;
+}
+bind(['dt','tm','tz','city','lat','lon'],run);
+
+</script>
+</body>
+</html>
